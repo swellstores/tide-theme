@@ -2,7 +2,7 @@ Tide is a complete storefront for any kind of shop, ready the moment you install
 
 **Every page, ready to go.** Home, category, product, search, cart, account and sign-in pages, a blog, content pages, policies and a "page not found" page all come laid out, plus About and Contact page layouts.
 
-**A hero that works without photos.** The home page hero draws a landscape in several scenes and colour sets. Add your own image when you are ready and choose a boxed, overlay, full-width or image-only layout, with the words left, centred or right and up to two buttons.
+**A hero that works without photos.** The home page hero draws a landscape in several scenes and color sets. Add your own image when you are ready and choose a boxed, overlay, full-width or image-only layout, with the words left, centered or right and up to two buttons.
 
 **Sections for your story.** A story with an image and pull quote, your own figures, customer quotes, a feature list, image tiles as a grid, mosaic or collage, and an FAQ. None of them invents copy: each stays hidden until you write it.
 
@@ -12,7 +12,7 @@ Tide is a complete storefront for any kind of shop, ready the moment you install
 
 **Accounts that do the work.** Customers see their orders with tracking and buy them again in one step, manage their addresses, and pause, resume or cancel subscriptions.
 
-**Make it yours without code.** Set fonts, type size, spacing, page width, buttons and cards for the whole store in Wave's Theme tab, give any section its own colours, or ask the agent to recolour the whole store. The header can sit left or centred, or over a full-width hero image. The footer comes in columns, centred or as a large wordmark, with your payment icons.
+**Make it yours without code.** Set fonts, type size, spacing, page width, buttons and cards for the whole store in Wave's Theme tab, give any section its own colors, or ask the agent to recolor the whole store. The header can sit left or centered, or over a full-width hero image. The footer comes in columns, centered or as a large wordmark, with your payment icons.
 
 **Edit it in Wave.** Click any section to change it, type over text on the page, and add, move or hide sections. Or ask Wave's AI agent in plain words; when Tide has no section for what you want, it writes one in Tide's style.
 

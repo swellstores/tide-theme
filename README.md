@@ -32,8 +32,8 @@ section with nothing to show renders nothing rather than made-up content.
 **Design settings.** Fonts, type size, spacing, button shape and the other
 style choices are in Wave's Theme tab; Tide adds its own settings there
 (`theme/config/settings_content.json`: a sticky header and the product cards'
-quick add and colour dots). Sections take their own background, text and accent
-colours, and the agent restyles the whole store's colours on request. Every
+quick add and color dots). Sections take their own background, text and accent
+colors, and the agent restyles the whole store's colors on request. Every
 shopper-facing word is in one place, Store text (`theme/config/language.json`).
 
 ## How a section is written
