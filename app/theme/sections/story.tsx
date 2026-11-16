@@ -15,9 +15,9 @@ export const schema = {
     { id: 'artwork', type: 'select', label: 'Artwork (without an image)', options: ['lake', 'ridge', 'dusk', 'topo', 'none'], default: 'lake' },
     { id: 'layout', type: 'select', label: 'Image side', options: ['left', 'right'], default: 'left' },
     { id: 'tone', type: 'select', label: 'Background', options: ['page', 'sand'], default: 'page' },
-    { id: 'background_colour', type: 'color', label: 'Background colour' },
-    { id: 'text_colour', type: 'color', label: 'Text colour' },
-    { id: 'accent_colour', type: 'color', label: 'Accent colour' },
+    { id: 'background_colour', type: 'color', label: 'Background color' },
+    { id: 'text_colour', type: 'color', label: 'Text color' },
+    { id: 'accent_colour', type: 'color', label: 'Accent color' },
   ],
 } as const;
 
@@ -159,7 +159,7 @@ type Props = {
 };
 
 // The merchant's story: nothing until they write some of it or add an image (TD23 review: no instruction copy on the
-// live site). Artwork none with no image: the words alone, in a narrow centred column (an imported rich text block).
+// live site). Artwork none with no image: the words alone, in a narrow centered column (an imported rich text block).
 export default function Story({ eyebrow, heading, body, quote, quote_author, link_label, link_href, image, artwork = 'lake', layout = 'left', tone = 'page', ...colours }: Props) {
   const paragraphs = String(body ?? '').split(/\n\s*\n/).map((t) => t.trim()).filter((t) => t !== '');
   if (!eyebrow && !heading && !paragraphs.length && !quote && !link_label && !image) return null;

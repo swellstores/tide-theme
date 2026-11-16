@@ -8,9 +8,9 @@ export const schema = {
     { id: 'heading', type: 'text', label: 'Heading' },
     { id: 'rating_label', type: 'text', label: 'Rating summary' },
     { id: 'anchor', type: 'text', label: 'Anchor id (for links to #id)' },
-    { id: 'background_colour', type: 'color', label: 'Background colour' },
-    { id: 'text_colour', type: 'color', label: 'Text colour' },
-    { id: 'accent_colour', type: 'color', label: 'Accent colour' },
+    { id: 'background_colour', type: 'color', label: 'Background color' },
+    { id: 'text_colour', type: 'color', label: 'Text color' },
+    { id: 'accent_colour', type: 'color', label: 'Accent color' },
   ],
   blocks: {
     types: ['testimonial'],

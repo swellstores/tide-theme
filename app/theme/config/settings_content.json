@@ -17,8 +17,8 @@
           "description": "An Add button under each card. A product with options gets a Choose options link instead."
         },
         {
-          "id": "card_swatches", "label": "Colour dots", "type": "slider", "default": 0, "min": 0, "max": 8, "increment": 1,
-          "description": "How many of a product's colour or material swatches each card shows. 0: none."
+          "id": "card_swatches", "label": "Color dots", "type": "slider", "default": 0, "min": 0, "max": 8, "increment": 1,
+          "description": "How many of a product's color or material swatches each card shows. 0: none."
         }
       ]
     }

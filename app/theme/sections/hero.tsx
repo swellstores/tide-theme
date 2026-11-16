@@ -15,16 +15,16 @@ export const schema = {
     { id: 'secondary_href', type: 'url', label: 'Second button link' },
     { id: 'image', type: 'image', label: 'Image' },
     { id: 'artwork', type: 'select', label: 'Artwork (without an image)', options: ['ridge', 'natural', 'dusk', 'lake', 'horizon', 'topo', 'none'], default: 'ridge' },
-    { id: 'palette', type: 'select', label: 'Artwork colours', options: ['ridge', 'dusk', 'lake'], default: 'ridge' },
+    { id: 'palette', type: 'select', label: 'Artwork colors', options: ['ridge', 'dusk', 'lake'], default: 'ridge' },
     { id: 'align', type: 'select', label: 'Layout', options: ['left', 'center', 'right'], default: 'center' },
     { id: 'layout', type: 'select', label: 'Image', options: ['boxed', 'overlay', 'bleed', 'image'], default: 'boxed' },
     { id: 'height', type: 'select', label: 'Height (overlay, bleed and image)', options: ['medium', 'tall', 'screen'], default: 'medium' },
     { id: 'scrim', type: 'select', label: 'Shade over the image (overlay)', options: ['medium', 'light', 'strong'], default: 'medium' },
     { id: 'size', type: 'select', label: 'Size', options: ['regular', 'compact'], default: 'regular' },
     { id: 'width', type: 'select', label: 'Text width', options: ['narrow', 'wide'], default: 'narrow' },
-    { id: 'background_colour', type: 'color', label: 'Background colour' },
-    { id: 'text_colour', type: 'color', label: 'Text colour' },
-    { id: 'accent_colour', type: 'color', label: 'Accent colour' },
+    { id: 'background_colour', type: 'color', label: 'Background color' },
+    { id: 'text_colour', type: 'color', label: 'Text color' },
+    { id: 'accent_colour', type: 'color', label: 'Accent color' },
   ],
 } as const;
 
@@ -205,7 +205,7 @@ type Props = {
 
 // The merchant's headline (else the store's name), text and buttons with an image or a drawn landscape. layout:
 // boxed (the image in a rounded box below or beside the words), overlay (the words over a full-width image, under a
-// shade; light text unless a text colour is set, and the buttons in it), bleed (the image filling one half of the
+// shade; light text unless a text color is set, and the buttons in it), bleed (the image filling one half of the
 // page to its edge: align left puts the words left) or image (the image alone, full width; its title kept for screen
 // readers, the image a link to the button's page when there is one).
 export default function Hero(p: Props) {
@@ -215,7 +215,7 @@ export default function Hero(p: Props) {
   const split = align !== 'center';
   const right = align === 'right';
   const compact = size === 'compact';
-  // The mountain artworks carry their own colours; horizon and topo take the palette field.
+  // The mountain artworks carry their own colors; horizon and topo take the palette field.
   const colours = PALETTES[artwork] ?? PALETTES[palette] ?? PALETTES.ridge;
   const scene = artwork === 'natural' ? <NaturalMountains /> : artwork === 'horizon' ? <Horizon colours={colours} /> : artwork === 'topo' ? <Topo colours={colours} /> : <Mountains colours={colours} />;
   const hasArt = Boolean(image) || artwork !== 'none';
@@ -320,7 +320,7 @@ function WideHero(p: Props) {
       </section>
     );
   }
-  // overlay: light words on a shade over the image, unless the merchant set the text colour; the accent follows the text
+  // overlay: light words on a shade over the image, unless the merchant set the text color; the accent follows the text
   const text = p.text_colour || '#ffffff';
   const shade = p.scrim === 'light' ? 0.22 : p.scrim === 'strong' ? 0.62 : 0.42;
   return (

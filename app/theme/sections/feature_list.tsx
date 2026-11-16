@@ -10,9 +10,9 @@ export const schema = {
     { id: 'layout', type: 'select', label: 'Layout', options: ['cards', 'row', 'numbered'], default: 'cards' },
     { id: 'columns', type: 'select', label: 'Columns', options: ['3', '2', '4'], default: '3' },
     { id: 'tone', type: 'select', label: 'Background', options: ['sand', 'page'], default: 'sand' },
-    { id: 'background_colour', type: 'color', label: 'Background colour' },
-    { id: 'text_colour', type: 'color', label: 'Text colour' },
-    { id: 'accent_colour', type: 'color', label: 'Accent colour' },
+    { id: 'background_colour', type: 'color', label: 'Background color' },
+    { id: 'text_colour', type: 'color', label: 'Text color' },
+    { id: 'accent_colour', type: 'color', label: 'Accent color' },
   ],
   blocks: {
     types: ['feature_item'],
