@@ -5,7 +5,7 @@
       "id": "hero",
       "type": "hero",
       "props": {
-        "title": "",
+        "title": "Discover our latest products",
         "cta_label": "Shop all",
         "cta_href": "/products",
         "artwork": "none",
