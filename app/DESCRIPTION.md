@@ -1,8 +1,8 @@
-Tide is a complete storefront for any kind of shop, ready the moment you install it. It is calm and spacious, with drawn landscape artwork that makes a new store look finished before you have a single photo.
+Tide is a complete storefront for any kind of shop, ready the moment you install it. It is simple and clean, on a white page with neutral colors and plain type, so it suits any store and is an easy starting point to make your own. Developers building themes for Wave start from it too.
 
 **Every page, ready to go.** Home, category, product, search, cart, account and sign-in pages, a blog, content pages, policies and a "page not found" page all come laid out, plus About and Contact page layouts.
 
-**A hero that works without photos.** The home page hero draws a landscape in several scenes and color sets. Add your own image when you are ready and choose a boxed, overlay, full-width or image-only layout, with the words left, centered or right and up to two buttons.
+**A hero that works without photos.** Until you add an image, the home page opens with your store's name and a button on a clean white page. Add your own image when you are ready and choose a boxed, overlay, full-width or image-only layout, with the words left, centered or right and up to two buttons.
 
 **Sections for your story.** A story with an image and pull quote, your own figures, customer quotes, a feature list, image tiles as a grid, mosaic or collage, and an FAQ. None of them invents copy: each stays hidden until you write it.
 

@@ -8,8 +8,8 @@
         "title": "",
         "cta_label": "Shop all",
         "cta_href": "/products",
-        "artwork": "natural",
-        "align": "left"
+        "artwork": "none",
+        "align": "center"
       }
     },
     {

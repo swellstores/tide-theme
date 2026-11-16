@@ -3,7 +3,10 @@
 Tide is Swell's free, general-purpose storefront theme for **Wave**, the Swell
 storefront app with a visual editor and an AI agent. It gives a new store a
 complete, finished-looking storefront on day one: every page type, a header and
-footer, and sections that read the store's own Swell data.
+footer, and sections that read the store's own Swell data. Its look is
+deliberately plain (a white page, neutral colors and system fonts), so it suits
+any store and is a clean starting point for developers building their own Wave
+themes.
 
 - Listing copy (Swell App Store and the swell.is Theme Store): [`DESCRIPTION.md`](DESCRIPTION.md)
 - The installable theme app: [`app/`](app)
@@ -29,7 +32,8 @@ feature items, testimonials, image hotspots and up-sell products.
 search, menus, the blog and store details come from the store's Swell data. A
 section with nothing to show renders nothing rather than made-up content.
 
-**Design settings.** Fonts, type size, spacing, button shape and the other
+**Design settings.** Tide's colors and fonts are tokens in
+`theme/config/settings.json`. Fonts, type size, spacing, button shape and the other
 style choices are in Wave's Theme tab; Tide adds its own settings there
 (`theme/config/settings_content.json`: a sticky header and the product cards'
 quick add and color dots). Sections take their own background, text and accent

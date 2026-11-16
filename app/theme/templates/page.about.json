@@ -13,7 +13,7 @@
       "id": "story",
       "type": "story",
       "props": {
-        "artwork": "lake",
+        "artwork": "none",
         "layout": "left",
         "tone": "sand"
       }
