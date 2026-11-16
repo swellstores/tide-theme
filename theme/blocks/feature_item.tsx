@@ -1,3 +1,4 @@
+import type { IconName } from 'ui-kit';
 import { Heading, Icon } from 'ui-kit';
 
 export const schema = {
@@ -11,7 +12,7 @@ export const schema = {
   ],
 } as const;
 
-type Props = { icon?: string; title?: string; text?: string; link_label?: string; href?: string };
+type Props = { icon?: IconName; title?: string; text?: string; link_label?: string; href?: string };
 
 // A card by default. The feature list around it can restyle it with CSS variables: --feature-display (grid puts the
 // icon beside the title), --feature-surface, --feature-padding, --feature-icon-display, --feature-icon-box (its size),
