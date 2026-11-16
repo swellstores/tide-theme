@@ -85,3 +85,7 @@ Merchants install Tide from the Swell Theme Store, or start a new storefront
 with Wave, which begins from Tide. Each storefront keeps its own copy of the
 theme files, and the Wave editor offers theme updates when a new version of
 Tide is published.
+
+## License
+
+Tide is licensed under the Swell Theme License (`LICENSE`), which covers this repository, the shared theme core in `app/` included.
