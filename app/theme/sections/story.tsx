@@ -166,7 +166,7 @@ export default function Story({ eyebrow, heading, body, quote, quote_author, lin
   const sand = tone === 'sand';
   const art = image || artwork !== 'none' ? (
     <div className="uk-media" style={{ height: 'clamp(240px, 56vw, 420px)', borderRadius: 'var(--uk-radius-image, var(--uk-radius-lg))' }}>
-      {image ? <Image src={image.url} alt={image.alt ?? ''} width={1200} height={1100} /> : artwork === 'topo' ? <Topo /> : <Scene name={artwork} />}
+      {image ? <Image src={image.url} alt={image.alt ?? ''} width={1200} height={1100} sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 80px), 520px" /> : artwork === 'topo' ? <Topo /> : <Scene name={artwork} />}
     </div>
   ) : null;
   const copy = (

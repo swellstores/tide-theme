@@ -240,7 +240,7 @@ export default function Hero(p: Props) {
   );
   const art = hasArt ? (
     <div className="uk-media" style={{ height: artHeight, marginTop: split ? 0 : 'var(--uk-space-7)', borderRadius: 'var(--uk-radius-image, var(--uk-radius-lg))' }}>
-      {image ? <Image src={image.url} alt={image.alt ?? ''} width={1600} height={900} priority sizes={split ? '(max-width: 900px) 100vw, (max-width: 1200px) 53vw, 580px' : '(max-width: 1200px) 100vw, 1200px'} /> : scene}
+      {image ? <Image src={image.url} alt={image.alt ?? ''} width={1600} height={900} priority sizes={split ? '(max-width: 900px) calc(100vw - 48px), (max-width: 1200px) calc(52.8vw - 84px), 550px' : '(max-width: 900px) calc(100vw - 48px), (max-width: 1200px) calc(100vw - 96px), 1104px'} /> : scene}
     </div>
   ) : null;
   return (
