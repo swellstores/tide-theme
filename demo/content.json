@@ -100,25 +100,6 @@
       ]
     },
     {
-      "id": "color",
-      "name": "Color",
-      "type": "select",
-      "visible": false,
-      "filterable": true,
-      "values": [
-        "White",
-        "Neutral",
-        "Gray",
-        "Black",
-        "Blue",
-        "Navy",
-        "Green",
-        "Red",
-        "Brown",
-        "Pink"
-      ]
-    },
-    {
       "id": "weight",
       "name": "Fabric weight",
       "type": "text",
@@ -236,13 +217,6 @@
         "fit": "Regular",
         "sleeve": "Short sleeve",
         "collar": "Crew",
-        "color": [
-          "White",
-          "Neutral",
-          "Gray",
-          "Navy",
-          "Black"
-        ],
         "weight": "7.2 oz",
         "made_in": "USA",
         "care": "Machine wash cold with like colors, inside out. Tumble dry low or hang to dry. It was washed before cutting, so it shrinks less than 3%."
@@ -396,12 +370,6 @@
         "fit": "Relaxed",
         "sleeve": "Short sleeve",
         "collar": "Crew",
-        "color": [
-          "White",
-          "Green",
-          "Navy",
-          "Red"
-        ],
         "weight": "6 oz",
         "made_in": "USA",
         "care": "Machine wash cold with like colors, inside out. Tumble dry low or hang to dry. It was washed before cutting, so it shrinks less than 3%."
@@ -520,12 +488,6 @@
         "fit": "Regular",
         "sleeve": "Long sleeve",
         "collar": "Crew",
-        "color": [
-          "White",
-          "Gray",
-          "Green",
-          "Black"
-        ],
         "weight": "7.2 oz",
         "made_in": "USA",
         "care": "Machine wash cold with like colors, inside out. Tumble dry low or hang to dry. It was washed before cutting, so it shrinks less than 3%."
@@ -646,11 +608,6 @@
         "fit": "Boxy",
         "sleeve": "Short sleeve",
         "collar": "Crew",
-        "color": [
-          "Neutral",
-          "Black",
-          "Blue"
-        ],
         "weight": "5 oz",
         "made_in": "Peru",
         "care": "Machine wash cold with like colors, inside out. Tumble dry low or hang to dry. It was washed before cutting, so it shrinks less than 3%."
@@ -820,12 +777,6 @@
         "fit": "Regular",
         "sleeve": "Long sleeve",
         "collar": "Button-down",
-        "color": [
-          "White",
-          "Blue",
-          "Neutral",
-          "Pink"
-        ],
         "weight": "4.5 oz",
         "made_in": "Portugal",
         "care": "Machine wash warm. Hang to dry and it barely needs an iron; press the collar points if you care, and we think you should."
@@ -963,11 +914,6 @@
         "fit": "Regular",
         "sleeve": "Long sleeve",
         "collar": "Button-down",
-        "color": [
-          "Blue",
-          "Navy",
-          "Green"
-        ],
         "weight": "4.5 oz",
         "made_in": "Portugal",
         "care": "Machine wash warm. Hang to dry and it barely needs an iron; press the collar points if you care, and we think you should."
@@ -1081,11 +1027,6 @@
         "fit": "Slim",
         "sleeve": "Long sleeve",
         "collar": "Spread",
-        "color": [
-          "White",
-          "Blue",
-          "Black"
-        ],
         "weight": "3.8 oz",
         "made_in": "Portugal",
         "care": "Machine wash warm. Iron damp, collar first, then cuffs, yoke and body. Or send it out: it deserves it."
@@ -1199,9 +1140,6 @@
         "fit": "Regular",
         "sleeve": "Long sleeve",
         "collar": "Point",
-        "color": [
-          "Blue"
-        ],
         "weight": "5 oz",
         "made_in": "Japan",
         "care": "Machine wash cold, inside out, with dark colors. Hang to dry. Indigo fades slowly with every wash; that is the point."
@@ -1313,11 +1251,6 @@
         "fit": "Relaxed",
         "sleeve": "Long sleeve",
         "collar": "Point",
-        "color": [
-          "Gray",
-          "Green",
-          "Brown"
-        ],
         "weight": "14 oz",
         "made_in": "Portugal",
         "care": "Dry clean, or hand wash cold and dry flat. Brush it after wearing and it will go years between cleans."
@@ -1440,11 +1373,6 @@
         "fit": "Relaxed",
         "sleeve": "Long sleeve",
         "collar": "Point",
-        "color": [
-          "Neutral",
-          "Navy",
-          "Black"
-        ],
         "weight": "10 oz",
         "made_in": "USA",
         "care": "Machine wash cold, tumble dry low. It gets softer every time."
@@ -1558,10 +1486,6 @@
         "fit": "Relaxed",
         "sleeve": "Long sleeve",
         "collar": "Point",
-        "color": [
-          "Brown",
-          "Navy"
-        ],
         "weight": "11 oz",
         "made_in": "Portugal",
         "care": "Machine wash cold, inside out. Tumble dry low and take it out while still a little damp."
@@ -1667,11 +1591,6 @@
         "fit": "Relaxed",
         "sleeve": "Long sleeve",
         "collar": "Point",
-        "color": [
-          "Neutral",
-          "Navy",
-          "Brown"
-        ],
         "weight": "12 oz",
         "made_in": "USA",
         "care": "Machine wash cold, alone the first few times. Hang to dry. Creases and fades are part of the deal."
@@ -1797,11 +1716,6 @@
         "fit": "Regular",
         "sleeve": "Long sleeve",
         "collar": "Point",
-        "color": [
-          "Red",
-          "Green",
-          "Gray"
-        ],
         "weight": "6.5 oz",
         "made_in": "Portugal",
         "care": "Machine wash cold, tumble dry low. Flannel pills less the less you dry it hot."
@@ -1924,10 +1838,6 @@
         "fit": "Relaxed",
         "sleeve": "Long sleeve",
         "collar": "Point",
-        "color": [
-          "Navy",
-          "Red"
-        ],
         "weight": "9 oz",
         "made_in": "Portugal",
         "care": "Machine wash cold, tumble dry low."
@@ -2038,11 +1948,6 @@
         "fit": "Regular",
         "sleeve": "Long sleeve",
         "collar": "Button-down",
-        "color": [
-          "Neutral",
-          "Gray",
-          "Green"
-        ],
         "weight": "6.5 oz",
         "made_in": "Portugal",
         "care": "Machine wash cold, tumble dry low."
@@ -2152,10 +2057,6 @@
         "fit": "Relaxed",
         "sleeve": "Long sleeve",
         "collar": "Point",
-        "color": [
-          "Brown",
-          "Gray"
-        ],
         "weight": "9 oz",
         "made_in": "Portugal",
         "care": "Machine wash cold on a gentle cycle. Tumble dry low."
@@ -2266,12 +2167,6 @@
         "fit": "Relaxed",
         "sleeve": "Short sleeve",
         "collar": "Camp",
-        "color": [
-          "White",
-          "Neutral",
-          "Blue",
-          "Red"
-        ],
         "weight": "5 oz",
         "made_in": "Portugal",
         "care": "Machine wash cold, hang to dry. Never iron it flat; the creases are the point."
@@ -2395,11 +2290,6 @@
         "fit": "Regular",
         "sleeve": "Long sleeve",
         "collar": "Button-down",
-        "color": [
-          "White",
-          "Blue",
-          "Neutral"
-        ],
         "weight": "4.5 oz",
         "made_in": "Portugal",
         "care": "Machine wash cold, hang to dry."
@@ -2508,12 +2398,6 @@
         "fit": "Regular",
         "sleeve": "Short sleeve",
         "collar": "Polo",
-        "color": [
-          "White",
-          "Navy",
-          "Green",
-          "Neutral"
-        ],
         "weight": "7 oz",
         "made_in": "Peru",
         "care": "Machine wash cold, lay flat or hang to dry so the collar keeps its shape."
@@ -2634,11 +2518,6 @@
         "fit": "Regular",
         "sleeve": "Short sleeve",
         "collar": "Polo",
-        "color": [
-          "Neutral",
-          "Navy",
-          "Brown"
-        ],
         "weight": "9 oz",
         "made_in": "Peru",
         "care": "Hand wash or machine wash cold on a wool cycle. Dry flat."
@@ -2753,11 +2632,6 @@
         "fit": "Regular",
         "sleeve": "Long sleeve",
         "collar": "Henley",
-        "color": [
-          "Neutral",
-          "Gray",
-          "Red"
-        ],
         "weight": "8 oz",
         "made_in": "USA",
         "care": "Machine wash cold with like colors, inside out. Tumble dry low or hang to dry. It was washed before cutting, so it shrinks less than 3%."
@@ -2868,11 +2742,6 @@
       "tags": [],
       "attributes": {
         "fabric": "Cotton twill",
-        "color": [
-          "Navy",
-          "Neutral",
-          "Green"
-        ],
         "made_in": "USA",
         "care": "Spot clean with a damp cloth. Don't put it in the machine."
       },
@@ -2943,11 +2812,6 @@
       "tags": [],
       "attributes": {
         "fabric": "Cotton-blend rib",
-        "color": [
-          "Neutral",
-          "Gray",
-          "Navy"
-        ],
         "made_in": "USA",
         "care": "Machine wash warm, tumble dry low."
       },
