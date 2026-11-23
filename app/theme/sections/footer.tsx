@@ -15,6 +15,8 @@ export const schema = {
     { id: 'currency_button', type: 'text', label: 'Currency button label', retired: true },
     { id: 'payments_label', type: 'text', label: 'Payment methods label', retired: true },
     { id: 'newsletter', type: 'select', label: 'Newsletter sign-up', options: ['hide', 'show'], default: 'hide' },
+    { id: 'show_email', type: 'select', label: 'Support email', options: ['hide', 'show'], default: 'hide' },
+    { id: 'show_phone', type: 'select', label: 'Support phone', options: ['hide', 'show'], default: 'hide' },
     { id: 'newsletter_heading', type: 'text', label: 'Newsletter heading', retired: true },
     { id: 'email_label', type: 'text', label: 'Email field label', retired: true },
     { id: 'subscribe_label', type: 'text', label: 'Subscribe button label', retired: true },
@@ -42,7 +44,7 @@ export const schema = {
 
 type Props = {
   t: Translate;
-  menu?: MenuData | null; layout?: string; brand?: string; show_payments?: string; tagline?: string; note?: string; newsletter?: string;
+  menu?: MenuData | null; layout?: string; brand?: string; show_payments?: string; tagline?: string; note?: string; newsletter?: string; show_email?: string; show_phone?: string;
     social?: { icon?: string; label?: string; href?: string }[]; background_colour?: string; text_colour?: string; accent_colour?: string; site?: SiteInfo; blocks: ReactElement[];
 };
 
@@ -77,6 +79,8 @@ function column(item: MenuItem, i: number) {
 }
 
 // The store's name, contacts, policies and payment methods come from its settings, the columns from its footer menu
+// (the support email with show_email show, the phone with show_phone show; both hidden by default, 2026-11-23: a
+// store's support email can be its owner's sign-up address, and the contact page is where shoppers look for them)
 // and the social links from the theme settings (else the footer's own list), each an icon named by its network. The
 // newsletter sign-up is optional and shown only when the store takes email sign-ups; its outcome (the page's notice)
 // shows above the form. With none of it, there is no footer.
@@ -85,13 +89,13 @@ function column(item: MenuItem, i: number) {
 // settings' logo (the name without one). The bottom bar shows the store's payment methods as their brands' marks
 // (ui-kit PaymentIcons), never words; show_payments hide: none. It also credits Swell with a link to swell.is, in the
 // merchant's words (Store text footer.powered_by; blanked: no credit).
-export default function Footer({ t, menu, layout, brand, show_payments, tagline, note, newsletter, social = [], site, blocks, ...colours
+export default function Footer({ t, menu, layout, brand, show_payments, show_email, show_phone, tagline, note, newsletter, social = [], site, blocks, ...colours
 }: Props) {
   const store = site?.store;
   const name = store?.name ?? '';
   const contact = {
-    email: store?.support_email ? safeUrl(`mailto:${store.support_email}`) : undefined,
-    phone: telHref(store?.support_phone),
+    email: show_email === 'show' && store?.support_email ? safeUrl(`mailto:${store.support_email}`) : undefined,
+    phone: show_phone === 'show' ? telHref(store?.support_phone) : undefined,
   };
   const items = (menu?.items ?? []).filter((item) => item && typeof item.name === 'string');
   const brandSocial = site?.brand.social ?? [];
