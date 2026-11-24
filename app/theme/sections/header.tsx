@@ -45,12 +45,16 @@ const textWidth = (s: string) =>
 // window (14vw), so the links get the row from 1200 px when they fit beside the box at its narrowest, and the box then
 // stops at what they leave it less 32 px (at most 240 px), never pushing them behind the menu button on a wide screen
 // (2026-11-23 usability test: five short links folded at 1440 px, counted beside a 240 px box).
+// The cart's count beside its label once the cart has a line (ui-kit .uk-cart-link [data-site-slot]: at least 20 px and
+// its gap; 2026-11-23 usability test: at 1568 px the count pushed the store's name onto two lines and the last link onto a
+// second row), counted whether or not it shows, so adding to the cart never changes the row.
+const COUNT = 30;
 function foldOf(menu: MenuData | null | undefined, links: number, logo: number, account: boolean, cart: string): { fold: string; box: number } {
   const items = (menu?.items ?? []).filter((i) => i && typeof i.name === 'string');
   const n = items.length + links;
   if (!n) return { fold: '', box: 240 };
   const nav = items.reduce((w, i) => w + textWidth(i.name) + (i.items?.length ? 22 : 0), 0) + links * 100 + 32 * (n - 1);
-  const icons = 40 + (account ? 40 : 0) + 64 + textWidth(cart) * 0.95 + 12; // search button, account, cart, gaps
+  const icons = 40 + (account ? 40 : 0) + 64 + textWidth(cart) * 0.95 + 12 + COUNT; // search button, account, cart, gaps, the cart's count
   if (nav <= 901 - 96 - 54 - (120 + icons) - logo) return { fold: '', box: 240 };
   const box = Math.floor(1200 - 96 - 88 - icons - logo - nav) - 32; // 32 px to spare: the estimates run close for short Latin names
   return box >= 120 ? { fold: 'uk-fold-lg', box: Math.min(box, 240) } : { fold: 'uk-fold-all', box: 240 };
@@ -80,10 +84,13 @@ function foldOf(menu: MenuData | null | undefined, links: number, logo: number, 
 // the header comes in the page: so under the header group's announcement bar when there is one (the bar stays in view,
 // the header over the top of the first section below it) and at the top of the page without one. The editor's frames
 // already place every section from its wrapper, so the canvas and the site agree.
+// From 901 px wide the logo keeps its width and each link its one line: when the row runs short (a long cart label, a
+// translated link), the search box narrows first, to 72 px.
 export const styles = `
 &:has(.uk-header-sticky) { position: sticky; top: 0; z-index: 50; }
 &:has(.header-over) { position: relative; }
 &:has(.uk-header-sticky) [id="main-content"] { scroll-margin-top: 999999px; }
+@media (min-width: 901px) { & { --hdr-logo-shrink: 0; } & .uk-menu-list > li > .uk-nav-link { white-space: nowrap; } }
 `;
 
 export default function Header({ t, menu, site, blocks, layout, over_hero, ...colours }: Props) {
@@ -170,7 +177,7 @@ export default function Header({ t, menu, site, blocks, layout, over_hero, ...co
         <Container>
           <div className={fold || undefined} style={{ display: 'flex', alignItems: 'center', gap: 'clamp(8px, 3vw, 44px)', minHeight: 76 }}>
             {mark || name ? (
-              <a href="/" style={{ flex: '0 1 auto', minWidth: 'min(96px, 30vw)', maxWidth: mark ? room : `min(${MAX_NAME_WIDTH}px, 100%)`, overflow: 'hidden', textOverflow: mark ? 'ellipsis' : undefined, whiteSpace: mark ? 'nowrap' : undefined, display: mark ? undefined : '-webkit-box', WebkitBoxOrient: mark ? undefined : 'vertical', WebkitLineClamp: mark ? undefined : 2, lineHeight: mark ? undefined : 1.2, textWrap: mark ? undefined : 'balance', overflowWrap: mark ? undefined : 'anywhere', fontFamily: 'var(--uk-font-heading)', fontSize: 'clamp(21px, 5.4vw, 26px)', fontWeight: 700, letterSpacing: '.01em', color: 'var(--uk-color-heading)', textDecoration: 'none' }}>
+              <a href="/" style={{ flex: '0 var(--hdr-logo-shrink, 1) auto', minWidth: 'min(96px, 30vw)', maxWidth: mark ? room : `min(${MAX_NAME_WIDTH}px, 100%)`, overflow: 'hidden', textOverflow: mark ? 'ellipsis' : undefined, whiteSpace: mark ? 'nowrap' : undefined, display: mark ? undefined : '-webkit-box', WebkitBoxOrient: mark ? undefined : 'vertical', WebkitLineClamp: mark ? undefined : 2, lineHeight: mark ? undefined : 1.2, textWrap: mark ? undefined : 'balance', overflowWrap: mark ? undefined : 'anywhere', fontFamily: 'var(--uk-font-heading)', fontSize: 'clamp(21px, 5.4vw, 26px)', fontWeight: 700, letterSpacing: '.01em', color: 'var(--uk-color-heading)', textDecoration: 'none' }}>
                 {mark ? (
                   <img src={mark.src} alt={mark.alt} width={mark.w} height={mark.h} style={{ display: 'block', width: mark.w ?? 'auto', height: mark.w || width ? 'auto' : 40, maxWidth: !mark.w && width ? `min(${width}px, 100%)` : '100%', maxHeight: 'min(64px, 12vw)', aspectRatio: mark.w ? `${mark.w} / ${mark.h}` : undefined, objectFit: 'contain', objectPosition: 'left center' }} />
                 ) : name}
@@ -179,8 +186,8 @@ export default function Header({ t, menu, site, blocks, layout, over_hero, ...co
             <NavMenu menu={menu} label={t('navigation.menu')}>{blocks.map((b) => <li key={b.key}>{b}</li>)}</NavMenu>
             <div style={{ display: 'flex', alignItems: 'center', gap: 4, marginLeft: 'auto' }}>
               <form action="/search" role="search" aria-label={t('search.search') || 'Search'} style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-                <span className="uk-hide-sm">
-                  <input className="uk-input" type="search" name="q" aria-label={t('search.search') || 'Search'} placeholder={t('search.search')} data-site-suggest="" style={{ width: `clamp(120px, 14vw, ${box}px)`, minHeight: 40, padding: '0 16px', borderRadius: 'var(--uk-radius-pill)' }} />
+                <span className="uk-hide-sm" style={{ flex: `0 1 clamp(120px, 14vw, ${box}px)`, minWidth: 72 }}>
+                  <input className="uk-input" type="search" name="q" aria-label={t('search.search') || 'Search'} placeholder={t('search.search')} data-site-suggest="" style={{ width: '100%', minHeight: 40, padding: '0 16px', borderRadius: 'var(--uk-radius-pill)' }} />
                 </span>
                 <button type="submit" aria-label={t('search.search') || 'Search'} style={{ display: 'inline-grid', placeItems: 'center', width: 'clamp(32px, 10vw, 40px)', height: 40, padding: 0, border: 0, borderRadius: 'var(--uk-radius-pill)', background: 'transparent', color: 'var(--uk-color-ink)', cursor: 'pointer' }}>
                   <Icon name="search" size={20} />
