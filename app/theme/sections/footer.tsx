@@ -83,7 +83,8 @@ function column(item: MenuItem, i: number) {
 // store's support email can be its owner's sign-up address, and the contact page is where shoppers look for them)
 // and the social links from the theme settings (else the footer's own list), each an icon named by its network. The
 // newsletter sign-up is optional and shown only when the store takes email sign-ups; its outcome (the page's notice)
-// shows above the form. With none of it, there is no footer.
+// shows above the form. With none of it, there is no footer. A word too long for its column (a long email address or
+// link) breaks onto the next line rather than running past the page's edge (2026-11-23 usability test).
 // layout: columns (the brand beside the menu's columns), centered (everything in one centered column, the columns in a
 // centered row) or wordmark (columns, ending with the store's name set as large as the page's width allows). brand: the store's name, or the theme
 // settings' logo (the name without one). The bottom bar shows the store's payment methods as their brands' marks
@@ -114,7 +115,7 @@ export default function Footer({ t, menu, layout, brand, show_payments, show_ema
   const centered = layout === 'centered';
   const logo = brand === 'logo' ? site?.brand.logo ?? null : null;
   return (
-    <footer style={{ padding: 'var(--uk-section-sm) 0 var(--uk-space-6)', borderTop: '1px solid var(--uk-color-line)', background: 'var(--uk-color-bg)', textAlign: centered ? 'center' : undefined, ...sectionColours(colours) }}>
+    <footer style={{ padding: 'var(--uk-section-sm) 0 var(--uk-space-6)', overflowWrap: 'anywhere', borderTop: '1px solid var(--uk-color-line)', background: 'var(--uk-color-bg)', textAlign: centered ? 'center' : undefined, ...sectionColours(colours) }}>
       <Container>
         <div className={centered ? undefined : 'uk-split'} style={{ display: centered ? 'grid' : undefined, justifyItems: centered ? 'center' : undefined, gridTemplateColumns: centered ? undefined : 'minmax(0, 1.2fr) minmax(0, 2fr)', gap: 'var(--uk-space-7)', alignItems: 'start' }}>
           <div style={{ display: 'grid', gap: 'var(--uk-space-4)', justifyItems: centered ? 'center' : 'start' }}>
