@@ -37,20 +37,23 @@ const textWidth = (s: string) =>
 
 // Whether the menu's links fit on the header's row beside the logo, the search box, the account link and the cart, as
 // a ui-kit fold class: '' (they fit from 901 px wide; the menu button below), uk-fold-lg (they fit from 1200 px; the
-// menu button below) or uk-fold-all (they never fit; the menu button at every width). The widths are generous
-// estimates: each link's text (textWidth) with ui-kit's 32 px between links and 22 px for a dropdown's chevron, 100 px a
-// stored link, the store's name at 1.7 times its textWidth (26 px type), the logo's width (its most, 240 px, when its
-// size is unknown), the search box at its narrowest at 901 px (120 px) and widest from 1200 px (240 px; the row stops
-// growing at the container's 1200 px, so that is its tightest wide case, at 1920 px and over), the container's gutters
-// and the row's gaps.
-function foldOf(menu: MenuData | null | undefined, links: number, logo: number, account: boolean, cart: string) {
+// menu button below) or uk-fold-all (they never fit; the menu button at every width), and the search box's widest (box,
+// px). The widths are generous estimates: each link's text (textWidth) with ui-kit's 32 px between links and 22 px for a
+// dropdown's chevron, 100 px a stored link, the store's name at 1.7 times its textWidth (26 px type), the logo's width
+// (its most, 240 px, when its size is unknown), the search box at its narrowest at 901 px (120 px), the container's
+// gutters and the row's gaps. From 1200 px the row stops growing (the container's 1200 px) while the box grows with the
+// window (14vw), so the links get the row from 1200 px when they fit beside the box at its narrowest, and the box then
+// stops at what they leave it less 32 px (at most 240 px), never pushing them behind the menu button on a wide screen
+// (2026-11-23 usability test: five short links folded at 1440 px, counted beside a 240 px box).
+function foldOf(menu: MenuData | null | undefined, links: number, logo: number, account: boolean, cart: string): { fold: string; box: number } {
   const items = (menu?.items ?? []).filter((i) => i && typeof i.name === 'string');
   const n = items.length + links;
-  if (!n) return '';
+  if (!n) return { fold: '', box: 240 };
   const nav = items.reduce((w, i) => w + textWidth(i.name) + (i.items?.length ? 22 : 0), 0) + links * 100 + 32 * (n - 1);
   const icons = 40 + (account ? 40 : 0) + 64 + textWidth(cart) * 0.95 + 12; // search button, account, cart, gaps
-  if (nav <= 901 - 96 - 54 - (120 + icons) - logo) return '';
-  return nav <= 1200 - 96 - 88 - (240 + icons) - logo ? 'uk-fold-lg' : 'uk-fold-all';
+  if (nav <= 901 - 96 - 54 - (120 + icons) - logo) return { fold: '', box: 240 };
+  const box = Math.floor(1200 - 96 - 88 - icons - logo - nav) - 32; // 32 px to spare: the estimates run close for short Latin names
+  return box >= 120 ? { fold: 'uk-fold-lg', box: Math.min(box, 240) } : { fold: 'uk-fold-all', box: 240 };
 }
 
 // The logo (the theme settings' image, else the store's name) links home, at least min(96px, 30vw) wide (it gives way
@@ -61,7 +64,8 @@ function foldOf(menu: MenuData | null | undefined, links: number, logo: number, 
 // page holds for it while it loads (its width and height attributes and aspect-ratio, its height from its width); one of
 // unknown size is 40 px tall, or at most its set width wide, its box its own shape once loaded; either way it is
 // contained (never stretched) at the box's left. The menu is the store's (Swell's menu editor): on one row while it fits, else behind the menu button
-// (foldOf); the search box narrows at mid widths and hides under 900px (the search button then opens the search page).
+// (foldOf); the search box narrows at mid widths (and stops where the links need the room: foldOf) and hides under 900px
+// (the search button then opens the search page).
 // #main-content, after the header and before a failed action's notice (the page's ?notice=), is where the platform's
 // skip link goes. The header stays stuck to the top of the window while the page scrolls, unless a theme's settings
 // turn sticky_header off (site.theme_settings; without it, on). The platform wraps the section in its own element, as tall
@@ -98,7 +102,7 @@ export default function Header({ t, menu, site, blocks, layout, over_hero, ...co
   // name, from 96 to 240 px; a logo's link is never wider (TD21 final check: one of unknown size would otherwise take
   // its image's natural width, past its set width)
   const room = mark ? Math.min(Math.max(mark.w ?? width ?? 240, 96), 240) : Math.min(Math.max(textWidth(name) * 1.7, 96), MAX_NAME_WIDTH);
-  const fold = foldOf(menu, blocks.length, room, account, t('cart.title'));
+  const { fold, box } = foldOf(menu, blocks.length, room, account, t('cart.title'));
   const notice = site?.notice;
   const failed = !!t('errors.try_again') && (notice?.code === 'invalid' || notice?.code === 'unavailable');
   const over = over_hero === 'yes' && site?.page.kind === 'home';
@@ -176,7 +180,7 @@ export default function Header({ t, menu, site, blocks, layout, over_hero, ...co
             <div style={{ display: 'flex', alignItems: 'center', gap: 4, marginLeft: 'auto' }}>
               <form action="/search" role="search" aria-label={t('search.search') || 'Search'} style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
                 <span className="uk-hide-sm">
-                  <input className="uk-input" type="search" name="q" aria-label={t('search.search') || 'Search'} placeholder={t('search.search')} data-site-suggest="" style={{ width: 'clamp(120px, 14vw, 240px)', minHeight: 40, padding: '0 16px', borderRadius: 'var(--uk-radius-pill)' }} />
+                  <input className="uk-input" type="search" name="q" aria-label={t('search.search') || 'Search'} placeholder={t('search.search')} data-site-suggest="" style={{ width: `clamp(120px, 14vw, ${box}px)`, minHeight: 40, padding: '0 16px', borderRadius: 'var(--uk-radius-pill)' }} />
                 </span>
                 <button type="submit" aria-label={t('search.search') || 'Search'} style={{ display: 'inline-grid', placeItems: 'center', width: 'clamp(32px, 10vw, 40px)', height: 40, padding: 0, border: 0, borderRadius: 'var(--uk-radius-pill)', background: 'transparent', color: 'var(--uk-color-ink)', cursor: 'pointer' }}>
                   <Icon name="search" size={20} />
