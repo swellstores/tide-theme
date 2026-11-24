@@ -34,7 +34,8 @@
       "note": "Label of the order note box in the cart (when the theme shows it)",
       "note_save": "Button that saves the order note",
       "note_hint": "Line under the order note box, e.g. delivery instructions (blank: none)",
-      "note_saved": "Message after the order note is saved"
+      "note_saved": "Message after the order note is saved",
+      "updating": "Line in the cart drawer while the cart is being updated"
     },
     "subtotal": "Subtotal",
     "discount": "Discount",
@@ -67,7 +68,8 @@
     "note": "Order note",
     "note_save": "Save note",
     "note_hint": "",
-    "note_saved": "Note saved."
+    "note_saved": "Note saved.",
+    "updating": "Updating your cart…"
   },
   "product": {
     "$label": "Product",
