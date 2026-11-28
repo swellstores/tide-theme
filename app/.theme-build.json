@@ -45,6 +45,7 @@
     "theme/groups/header.json": "8f7c6d3c047b0a1fc813241b3b380009df69cd7498a2229ab0a38ca196752faf",
     "theme/sections/account_view.tsx": "6b4b2fbce9f951d784efc58e45d5ebf03128f4fb50f585d4e3f4b408ec6d6e68",
     "theme/sections/announcement.tsx": "ab9dcf5f5620b539f194fb11a26997c51d19f78b9a3f2ec6658918d554ae4ff3",
+    "theme/sections/app_form.tsx": "e6fd57deebd3c906b78f8814e10cb8d81a4b79185e883f0400d3ebfac08f46a6",
     "theme/sections/app_page.tsx": "76b84fbf6779d979c23efc661f2fe158cc4b3cb29d992bd98301944e2472bbfc",
     "theme/sections/blog_header.tsx": "296d325031d0e5f879c7d568fb14cd815d811a449cdee4217755f2c39b8052e6",
     "theme/sections/cart_items.tsx": "c32663fb0acc160c69e588ac61ebfe66bef5ab43174f9692fe27acdbf82e6dbb",
