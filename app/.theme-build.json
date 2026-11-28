@@ -69,7 +69,7 @@
     "theme/sections/post_body.tsx": "5cc64fbaecfae19ae4ccbae55713091b70c7b399519681b568cd44d789a4ee07",
     "theme/sections/post_list.tsx": "9020aca6fe8dcc63203f07f65dad38c9f65546fe41053688c0fb3a0a92d9554e",
     "theme/sections/product_carousel.tsx": "76aaacf01b7b65b87142b79ed6c6443e82397aa10b8d000ac5323064e4ac64dc",
-    "theme/sections/product_details.tsx": "9b7ee5155c3d2136db574ff3923ba2b28bc374d73ddf341a361c58dd6515c317",
+    "theme/sections/product_details.tsx": "71693d3ddcf2c10bcd6e4889fdd02735a2bba5f3942445eef6b432bf877e43d7",
     "theme/sections/product_grid.tsx": "150fff830949c111db0629903d80761c95d29f17e38b3b90188fe60f31e65986",
     "theme/sections/search_results.tsx": "6053cbf67a9b06bbac10683beb8c4902c44c57fe8cbc97d8548921214a5ff52f",
     "theme/sections/slideshow.tsx": "6cd7f9a2935f8da9e495bbd869764c3a1db3b63d018db8514a41dccb980161f7",
