@@ -91,9 +91,12 @@ export const schema = {
 } as const;
 
 // The Title block's heading has no margin in a product column (ui-kit.css); here it keeps its room above the rating or
-// whatever follows it in the heading.
+// whatever follows it in the heading. The gallery stays in view beside the info column (under a sticky header:
+// --uk-header-sticky) only while there are two columns: on a phone (one column, ui-kit's .uk-split up to 900 px) it
+// scrolls with the page, never over the name and price.
 export const styles = `
 & .uk-product-head > [data-block-type="product_title"]:has(~ [data-block]:not(:empty)) > .uk-heading:last-child { margin-bottom: .45em; }
+@media (min-width: 901px) { & .pd-gallery { position: sticky; top: calc(var(--uk-header-sticky, 0px) + 24px); } }
 `;
 
 type Props = { blocks?: ReactElement[]; t: Translate; product?: ProductData | null; site?: SiteInfo };
@@ -116,7 +119,7 @@ export default function ProductDetails(p: Props) {
     <section style={{ padding: 'var(--uk-space-7) 0 var(--uk-space-8)' }}>
       <Container>
         <div className="uk-split" style={{ gridTemplateColumns: 'minmax(0, 1.15fr) minmax(0, 1fr)', gap: 'clamp(32px, 6vw, 72px)', alignItems: 'start' }}>
-          <div style={{ position: 'sticky', top: 'calc(var(--uk-header-sticky, 0px) + 24px)' }}>
+          <div className="pd-gallery">
             <div className="uk-media" style={{ position: 'relative', aspectRatio: '1 / 1', borderRadius: 'var(--uk-radius-image, var(--uk-radius-lg))' }}>
               {main ? (
                 <Image image={main} sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1200px) calc(50.3vw - 51px), 552px" priority variantImage />
