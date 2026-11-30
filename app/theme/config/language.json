@@ -656,5 +656,26 @@
     "apply": "Apply for an account",
     "sign_out": "Sign out",
     "questions": "Questions? Contact us:"
+  },
+  "password": {
+    "$label": "Password page",
+    "$notes": {
+      "heading": "Heading of the storefront's password page when its section has none of its own ({store}: the store's name)",
+      "label": "Password field on that page",
+      "enter": "Button that enters the store with the password",
+      "wrong": "Message on that page after a wrong password",
+      "limit": "Message on that page after too many tries",
+      "signup_heading": "Heading over the email sign-up on that page (when the page shows one)",
+      "owner": "Words before the store owner's sign-in link on that page",
+      "log_in": "The store owner's sign-in link on that page (to the store's dashboard)"
+    },
+    "heading": "Enter {store}",
+    "label": "Password",
+    "enter": "Enter",
+    "wrong": "Wrong password. Try again.",
+    "limit": "Too many tries. Wait a minute and try again.",
+    "signup_heading": "Be the first to know when we open",
+    "owner": "Store owner?",
+    "log_in": "Log in"
   }
 }
