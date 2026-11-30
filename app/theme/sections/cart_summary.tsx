@@ -1,7 +1,7 @@
 import { useId } from 'react';
 import type { ReactElement } from 'react';
 import type { CartData, ProductList, SiteInfo, Translate } from 'ui-kit';
-import { CartNote, CartTotals, Container, CouponForm, Notice, PoNumber, pricesHiddenFor, SellList } from 'ui-kit';
+import { CartNote, CartTotals, Container, CouponForm, Notice, pricesHiddenFor, SellList } from 'ui-kit';
 
 // The cart's totals (from the cart: subtotal, discount, shipping and tax once they are known, total), its coupon (a plain
 // form to apply a code, or to remove the one applied; the platform script sends it without a page load) and the
@@ -9,15 +9,12 @@ import { CartNote, CartTotals, Container, CouponForm, Notice, PoNumber, pricesHi
 // forms name it (notice_at: an id from useId), so a no-JS answer opens at it (TD23 verification). With no
 // lines (an empty cart, or one that couldn't be read) there is nothing to sum up, so nothing shows. The subtotal and the
 // total are ui-kit CartAmounts, so the platform script changes them the moment a quantity changes (the optimistic cart).
-// Upsell blocks sit beside the totals, and show with no lines too. For business buyers: a PO number box (the cart's own
-// field, which the order keeps; off unless the setting shows it) and the Request a quote block, which sits under
-// Checkout in the totals column (an app's form: the block shows nothing without its app or for other shoppers).
+// Upsell blocks sit beside the totals, and show with no lines too.
 export const schema = {
   label: 'Cart summary',
   fields: [
     { id: 'cart', type: 'cart', label: 'Cart', default: 'current' },
     { id: 'show_note', type: 'select', label: 'Order note box', options: ['hide', 'show'], default: 'hide' },
-    { id: 'show_po', type: 'select', label: 'PO number box', options: ['hide', 'show'], default: 'hide' },
     { id: 'cross_sells', type: 'product_list', label: 'Add to your order (the cart\'s cross-sells)', max: 4, default: { from: 'cart_cross_sells', limit: 4 } },
     { id: 'heading', type: 'text', label: 'Heading', retired: true },
     { id: 'subtotal_label', type: 'text', label: 'Subtotal', retired: true },
@@ -35,12 +32,12 @@ export const schema = {
     { id: 'coupon_applied_message', type: 'text', label: 'Message: the coupon was applied', retired: true },
     { id: 'coupon_removed_message', type: 'text', label: 'Message: the coupon was removed', retired: true },
   ],
-  blocks: { types: ['upsell_product', 'quote_request'], max: 4 },
+  blocks: { types: ['upsell_product'], max: 3 },
 } as const;
 
 type Props = {
   t: Translate;
-  cart?: CartData | null;   note?: string; cross_sells?: ProductList | null; show_note?: string; show_po?: string; site?: SiteInfo;
+  cart?: CartData | null;   note?: string; cross_sells?: ProductList | null; show_note?: string; site?: SiteInfo;
   blocks?: ReactElement[];
 };
 
@@ -48,11 +45,7 @@ export default function CartSummary(p: Props) {
   const { t } = p;
   const noticeId = `${useId()}-notice`;
   const cart = p.cart && typeof p.cart === 'object' ? p.cart : null;
-  const all = Array.isArray(p.blocks) ? p.blocks : [];
-  // a block's type, as the renderer names it on the block's element
-  const typeOf = (b: ReactElement) => String((b.props as Record<string, unknown> | null)?.['data-block-type'] ?? '');
-  const blocks = all.filter((b) => typeOf(b) !== 'quote_request'); // beside the totals
-  const quotes = all.filter((b) => typeOf(b) === 'quote_request'); // under Checkout
+  const blocks = Array.isArray(p.blocks) ? p.blocks : [];
   // the cart's cross-sells (theme-lineup §2.3, "Add to your order"), then the products typed in as blocks
   const sells = p.cross_sells?.items?.length ? (
     <div style={{ display: 'grid', gap: 'var(--uk-space-3)' }}>
@@ -70,14 +63,13 @@ export default function CartSummary(p: Props) {
   ) : null;
   if (!cart || cart.unavailable || !Array.isArray(cart.items) || !cart.items.length) {
     if (!upsells) return null;
-    // with no lines there is nothing to quote: the quote blocks stay in the page, hidden (every block renders once)
     return (
       <section style={{ padding: '0 0 var(--uk-section-sm)' }}>
-        <Container><div style={{ display: 'flex' }}>{upsells}</div>{quotes.length ? <div hidden>{quotes}</div> : null}</Container>
+        <Container><div style={{ display: 'flex' }}>{upsells}</div></Container>
       </section>
     );
   }
-  const messages = { coupon_invalid: t('cart.coupon_invalid'), coupon_applied: t('cart.coupon_applied'), coupon_removed: t('cart.coupon_removed'), note_saved: t('cart.note_saved'), po_saved: t('trade.cart_po_saved') };
+  const messages = { coupon_invalid: t('cart.coupon_invalid'), coupon_applied: t('cart.coupon_applied'), coupon_removed: t('cart.coupon_removed'), note_saved: t('cart.note_saved') };
   const totals = { subtotal: t('cart.subtotal'), discount: t('cart.discount'), shipping: t('cart.shipping'), tax: t('cart.tax'), total: t('cart.total') };
   const coupon = { coupon: t('cart.coupon'), coupon_line: (code: string) => t('cart.coupon_line', { code }), remove: t('common.remove'), apply: t('common.apply') };
   return (
@@ -90,11 +82,9 @@ export default function CartSummary(p: Props) {
             <CartTotals cart={cart} labels={totals} />
             <Notice id={noticeId} notice={cart.notice} messages={messages} />
             <CouponForm cart={cart} noticeId={noticeId} labels={coupon} />
-            {p.show_po === 'show' ? <PoNumber cart={cart} noticeId={noticeId} labels={{ po: t('trade.cart_po'), save: t('trade.cart_po_save'), hint: t('trade.cart_po_hint') }} /> : null}
             {p.show_note === 'show' ? <CartNote cart={cart} noticeId={noticeId} labels={{ note: t('cart.note'), save: t('cart.note_save'), hint: t('cart.note_hint') }} /> : null}
             {t('cart.checkout') ? <a className="uk-button uk-button--primary uk-button--full" href={cart.checkout_url}>{t('cart.checkout')}</a> : null}
             {p.note ? <p style={{ margin: 0, fontSize: 'var(--uk-text-xs)', color: 'var(--uk-color-text-subtle)' }}>{p.note}</p> : null}
-            {quotes}
           </div>
         </div>
       </Container>

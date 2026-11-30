@@ -22,8 +22,7 @@
           "from": "cart_cross_sells",
           "limit": 4
         },
-        "show_note": "hide",
-        "show_po": "hide"
+        "show_note": "hide"
       }
     }
   ]
