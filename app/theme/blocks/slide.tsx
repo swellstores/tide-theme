@@ -9,6 +9,7 @@ import { Button, Heading, Image, sectionColours, Text } from 'ui-kit';
 // the rest are lazy. Its heading is an h2 unless the merchant makes it the page's h1 (a slideshow that leads the page).
 export const schema = {
   label: 'Slide',
+  icon: 'image',
   fields: [
     { id: 'image', type: 'image', label: 'Image' },
     { id: 'heading', type: 'text', label: 'Heading' },
