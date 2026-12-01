@@ -223,7 +223,8 @@
       "results": "Search result count ({count} and {query} are filled in)",
       "popular": "Label before popular searches",
       "empty": "Message when a search finds nothing",
-      "sort_best_match": "Sort menu choice on search: best match"
+      "sort_best_match": "Sort menu choice on search: best match",
+      "view_all": "Last row of the search box's suggestions, which opens the full results"
     },
     "search": "Search",
     "field": "Search the store",
@@ -233,7 +234,8 @@
     },
     "popular": "Popular",
     "empty": "No products match your search.",
-    "sort_best_match": "Best match"
+    "sort_best_match": "Best match",
+    "view_all": "View all results"
   },
   "pagination": {
     "$label": "Pagination",
