@@ -35,7 +35,9 @@
       "note_save": "Button that saves the order note",
       "note_hint": "Line under the order note box, e.g. delivery instructions (blank: none)",
       "note_saved": "Message after the order note is saved",
-      "updating": "Line in the cart drawer while the cart is being updated"
+      "updating": "Line in the cart drawer while the cart is being updated",
+      "added_title": "Heading of the notification after adding to cart (when the theme shows one)",
+      "view_cart": "Cart link in that notification ({count} is filled in)"
     },
     "subtotal": "Subtotal",
     "discount": "Discount",
@@ -69,7 +71,9 @@
     "note_save": "Save note",
     "note_hint": "",
     "note_saved": "Note saved.",
-    "updating": "Updating your cart…"
+    "updating": "Updating your cart…",
+    "added_title": "Added to your cart",
+    "view_cart": "View cart ({count})"
   },
   "product": {
     "$label": "Product",
