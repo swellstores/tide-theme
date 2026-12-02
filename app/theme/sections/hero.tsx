@@ -19,7 +19,7 @@ export const schema = {
     { id: 'align', type: 'select', label: 'Layout', options: ['left', 'center', 'right'], default: 'center' },
     { id: 'layout', type: 'select', label: 'Image', options: ['boxed', 'overlay', 'bleed', 'image'], default: 'boxed' },
     { id: 'height', type: 'select', label: 'Height (overlay, bleed and image)', options: ['medium', 'tall', 'screen'], default: 'medium' },
-    { id: 'scrim', type: 'select', label: 'Shade over the image (overlay)', options: ['medium', 'light', 'strong'], default: 'medium' },
+    { id: 'scrim', type: 'select', label: 'Shade over the image (overlay)', options: ['medium', 'light', 'strong', 'none'], default: 'medium' },
     { id: 'size', type: 'select', label: 'Size', options: ['regular', 'compact'], default: 'regular' },
     { id: 'width', type: 'select', label: 'Text width', options: ['narrow', 'wide'], default: 'narrow' },
     { id: 'background_colour', type: 'color', label: 'Background color' },
@@ -320,13 +320,14 @@ function WideHero(p: Props) {
       </section>
     );
   }
-  // overlay: light words on a shade over the image, unless the merchant set the text color; the accent follows the text
+  // overlay: light words on a shade over the image, unless the merchant set the text color; the accent follows the text.
+  // scrim none: no shade (a photo whose own light sky carries dark words)
   const text = p.text_colour || '#ffffff';
-  const shade = p.scrim === 'light' ? 0.22 : p.scrim === 'strong' ? 0.62 : 0.42;
+  const shade = p.scrim === 'none' ? 0 : p.scrim === 'light' ? 0.22 : p.scrim === 'strong' ? 0.62 : 0.42;
   return (
     <section style={{ position: 'relative', display: 'grid', alignItems: 'center', minHeight: height, padding: 'calc(var(--uk-section-sm) + 76px) 0 var(--uk-section-sm)', ...sectionColours({ text_colour: text, accent_colour: p.accent_colour || text }) }}>
       {media}
-      <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: `linear-gradient(180deg, rgba(0, 0, 0, ${shade * 0.6}) 0%, rgba(0, 0, 0, ${shade}) 100%)` }} />
+      {shade ? <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: `linear-gradient(180deg, rgba(0, 0, 0, ${shade * 0.6}) 0%, rgba(0, 0, 0, ${shade}) 100%)` }} /> : null}
       <div style={{ position: 'relative' }}>
         <Container>{copy}</Container>
       </div>
