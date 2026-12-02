@@ -1,0 +1,22 @@
+{
+  "title": "Search suggestions",
+  "sections": [
+    {
+      "id": "suggestions",
+      "type": "search_suggest",
+      "props": {
+        "products": {
+          "from": "search",
+          "limit": 5
+        },
+        "categories": {
+          "from": "top",
+          "limit": 24
+        },
+        "category_count": "3",
+        "prices": "show",
+        "width": "wide"
+      }
+    }
+  ]
+}
