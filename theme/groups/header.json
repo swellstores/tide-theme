@@ -12,7 +12,8 @@
       "type": "header",
       "props": {
         "menu": "main_menu",
-        "cart_link": "drawer"
+        "cart_link": "drawer",
+        "load_bar": "line"
       }
     }
   ]

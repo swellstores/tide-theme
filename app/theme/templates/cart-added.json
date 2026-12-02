@@ -1,0 +1,14 @@
+{
+  "title": "Added to cart notification",
+  "sections": [
+    {
+      "id": "cart-added",
+      "type": "cart_added",
+      "props": {
+        "position": "top",
+        "photo": "show",
+        "continue": "show"
+      }
+    }
+  ]
+}
