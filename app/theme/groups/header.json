@@ -11,7 +11,8 @@
       "id": "header",
       "type": "header",
       "props": {
-        "menu": "main_menu"
+        "menu": "main_menu",
+        "cart_link": "drawer"
       }
     }
   ]
