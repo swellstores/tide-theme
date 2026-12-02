@@ -1,0 +1,13 @@
+{
+  "title": "Cookie banner",
+  "sections": [
+    {
+      "id": "cookie-banner",
+      "type": "cookie_banner",
+      "props": {
+        "layout": "corner",
+        "position": "bottom"
+      }
+    }
+  ]
+}
