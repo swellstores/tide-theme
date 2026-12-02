@@ -1,0 +1,48 @@
+{
+  "title": "Cart drawer",
+  "sections": [
+    {
+      "id": "drawer-head",
+      "type": "cart_drawer_head",
+      "props": {}
+    },
+    {
+      "id": "drawer-items",
+      "type": "cart_items",
+      "props": {
+        "cart": "current",
+        "continue_href": "/products",
+        "products": {
+          "from": "cart_products",
+          "limit": 8
+        }
+      }
+    },
+    {
+      "id": "drawer-picks",
+      "type": "product_carousel",
+      "props": {
+        "heading": "You may also like",
+        "link_label": "",
+        "products": {
+          "from": "cart_cross_sells",
+          "limit": 6
+        },
+        "per_view": "2"
+      }
+    },
+    {
+      "id": "drawer-summary",
+      "type": "cart_summary",
+      "props": {
+        "cart": "current",
+        "show_note": "show",
+        "cross_sells": {
+          "from": "cart_cross_sells",
+          "limit": 4
+        },
+        "note": "Shipping and taxes are calculated at checkout."
+      }
+    }
+  ]
+}
