@@ -37,7 +37,7 @@
     "theme/blocks/upsell_product.tsx": "1d96071803f8a038cbd8928a8f97b0522d834004e7576e672bb1b1d8ae9794f4",
     "theme/blocks/variant_picker.tsx": "d674ccb72ba920292655c324bdd0489465c87a7a1f9c3c33fe4a15904c5d87d7",
     "theme/config/editor.json": "14b652246b1dfed06e4cd6eaf593b5bd649a1f83f9c645bc86d8e7d65c617ef6",
-    "theme/config/language.json": "41e095b2685dcdad3c04090eec5c69e9f28f79d8d0315b35cb0741e184cfaa7b",
+    "theme/config/language.json": "c9ec73d1b5d10c6c9edf728af7e924f5ece3ac5f9ecc3dd6ffb00ce41605da7c",
     "theme/config/settings.json": "fd0f158508ce728dbc10253bbfb83cb1aca2a4a2c10928e3347596ee8f20dc14",
     "theme/config/settings_content.json": "3254380b5eca399d8dd8567be2f742233f9976b20ef6c799da8a4778eca64664",
     "theme/config/version.json": "35f8b93934960f24f8667bf284b5744c5664181b6e61d5f4e3cf7dcecb38dad9",
@@ -76,6 +76,7 @@
     "theme/sections/product_details.tsx": "8a37833623540ea114cbd6055a14cdadeb7f7973e93a61f03dd5dd9a7402232a",
     "theme/sections/product_grid.tsx": "150fff830949c111db0629903d80761c95d29f17e38b3b90188fe60f31e65986",
     "theme/sections/search_results.tsx": "6053cbf67a9b06bbac10683beb8c4902c44c57fe8cbc97d8548921214a5ff52f",
+    "theme/sections/search_suggest.tsx": "6654aecf63b1cec798793fb54f4cd0d7cd6e8f63717484dcdc54c5366b3eff63",
     "theme/sections/slideshow.tsx": "6cd7f9a2935f8da9e495bbd869764c3a1db3b63d018db8514a41dccb980161f7",
     "theme/sections/stats.tsx": "ec7a36105bb16a119485ce876e2be612edd15c6009b22bd4a50574bab943a15e",
     "theme/sections/store_access.tsx": "00625fc04a922d8d235dce7df300ffea74b94a2f4b3f73f1e7c89eec9e7cef8f",
@@ -100,6 +101,7 @@
     "theme/templates/password.json": "a30a5deaf4fb80bc99b0716f67b8d18874c68c0a68b6c7145b2755ce5b694088",
     "theme/templates/policy.json": "e0bdec995facf859b7922e3ad42676f5bd5850b03b0b3acff5c1fd9325798346",
     "theme/templates/product.json": "24d5eb6cc392e023bdd70c2ef38015b931623178960332ce10d80ba85419167b",
+    "theme/templates/search-suggest.json": "f06932a1a4f99369c077806ed28e806eecf8b57cf9afc54e39fa44a20602d176",
     "theme/templates/search.json": "5f0ff14f70f01a6a5450c8730de843cd0c9bd1b170761f72321dca8ccecd817b",
     "theme/templates/store-access.json": "8821e7b5ac257b9e7b196f04c943bc8fbfd214aea74947a642ead811c240bbd5"
   }
